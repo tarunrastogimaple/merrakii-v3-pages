@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statement of Work V2 — Merrakii+ DESSS Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cyan: #00b4d8;
+      --blue: #4361ee;
+      --purple: #7c3aed;
+      --navy: #1c2340;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --cream: #ffffee;
+      --ok: #16a34a;
+      --page-width: 1440px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { font-size: 16px; }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--navy);
+      background: linear-gradient(165deg, #f0f9fc 0%, #f1f5f9 45%, #eef2ff 100%);
+      line-height: 1.45;
+    }
+
+    .wrap-screen { padding: 32px 20px 48px; }
+
+    .toolbar {
+      width: 1440px;
+      max-width: 1440px;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-print {
+      font: 600 15px inherit;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 12px rgba(67, 97, 238, 0.35);
+    }
+
+    .btn-print:hover { filter: brightness(1.06); }
+
+    .btn-print:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .toolbar-note { font-size: 14px; color: var(--muted); max-width: 520px; }
+
+    .sheet {
+      width: 1440px;
+      max-width: 1440px;
+      margin-left: auto;
+      margin-right: auto;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid rgba(67, 97, 238, 0.08);
+      box-shadow: 0 4px 32px rgba(28, 35, 64, 0.1);
+      overflow: hidden;
+    }
+
+    .accent-bar {
+      height: 6px;
+      background: linear-gradient(90deg, var(--cyan) 0%, var(--blue) 50%, var(--purple) 100%);
+    }
+
+    .sheet-inner { padding: 28px 36px 32px; }
+
+    .letterhead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 20px;
+      row-gap: 14px;
+      align-items: start;
+      margin-bottom: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .letterhead-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .letterhead-col--left {
+      grid-column: 1;
+      grid-row: 1;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .letterhead-col--right {
+      grid-column: 2;
+      grid-row: 1;
+      align-items: flex-end;
+      text-align: right;
+      margin-top: 50px;
+    }
+
+    .letterhead-doc-row {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      text-align: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .letterhead-logo {
+      display: block;
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      object-fit: contain;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .letterhead-col--left .letterhead-logo { object-position: left center; }
+    .letterhead-col--right .letterhead-logo { object-position: right center; }
+
+    .letterhead-logo.letterhead-logo--maple {
+      width: 150px;
+      height: 150px;
+    }
+
+    .letterhead-text {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .letterhead-text strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .letterhead-text a {
+      color: var(--blue);
+      word-break: break-word;
+    }
+
+    .letterhead-text a.letterhead-email {
+      word-break: normal;
+      white-space: nowrap;
+    }
+
+    .letterhead-col--left .letterhead-text { margin-top: -50px; }
+
+    .letterhead-doc-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #000;
+    }
+
+    .letterhead-doc-subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .meta-strip dt {
+      margin: 0;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .meta-strip dd {
+      margin: 2px 0 0;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    h2 {
+      margin: 16px 0 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--blue);
+      border-left: 3px solid var(--cyan);
+      padding-left: 8px;
+    }
+
+    h3 {
+      margin: 12px 0 4px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    p {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 4px 0 8px;
+      padding-left: 1.1rem;
+      font-size: 14.5px;
+    }
+
+    li { margin-bottom: 3px; }
+
+    .page-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 40px;
+      margin: 4px 0 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin: 6px 0 10px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 5px 7px;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--cream);
+      font-weight: 600;
+      text-align: left;
+    }
+
+    tbody tr:nth-child(even) { background: #fafafa; }
+
+    .callout {
+      padding: 8px 10px;
+      background: var(--cream);
+      border-left: 3px solid var(--blue);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+
+    footer.doc-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @page { size: A4; margin: 12mm; }
+
+    @media (max-width: 640px) {
+      .sheet-inner { padding: 20px 18px; }
+      .meta-strip { grid-template-columns: 1fr 1fr; }
+      .letterhead { grid-template-columns: 1fr; }
+      .page-cols { grid-template-columns: 1fr; }
+      .letterhead-col--left,
+      .letterhead-col--right {
+        grid-column: 1;
+        grid-row: auto;
+      }
+      .letterhead-col--right {
+        align-items: flex-start;
+        text-align: left;
+        margin-top: 16px;
+      }
+      .letterhead-col--right .letterhead-logo { object-position: left center; }
+    }
+
+    @media print {
+      html { font-size: 14px; }
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .wrap-screen { padding: 0; }
+      .sheet {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        max-width: none;
+      }
+      .sheet-inner { padding: 0; }
+      .letterhead { break-inside: avoid; }
+      h2 { break-after: avoid; }
+      table { break-inside: auto; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap-screen">
+    <div class="toolbar no-print">
+      <button type="button" class="btn-print" id="exportPdfBtn">Export PDF</button>
+      <span class="toolbar-note">Use <strong>Save as PDF</strong> in the print dialog for a searchable text-based PDF. Active scope document: <strong>V2</strong>.</span>
+    </div>
+
+    <article class="sheet" id="sow-document">
+      <div class="accent-bar"></div>
+      <div class="sheet-inner">
+
+        <header class="doc-header">
+          <div class="letterhead">
+            <div class="letterhead-col letterhead-col--left">
+              <img class="letterhead-logo letterhead-logo--maple" src="images/maple-ai-logo.jpg" alt="Maple AI Technologies" width="150" height="150" decoding="async" />
+              <div class="letterhead-text">
+                <strong>Maple AI Technologies</strong><br />
+                Tarun Rastogi<br />
+                <a class="letterhead-email" href="mailto:tarunrastogi@mapleaitechnologies.com">tarunrastogi@mapleaitechnologies.com</a><br />
+                <a href="https://mapleaitechnologies.com">mapleaitechnologies.com</a><br />
+                <a href="tel:+919619060302">+91 9619060302</a>
+              </div>
+            </div>
+            <div class="letterhead-col letterhead-col--right">
+              <img class="letterhead-logo" src="images/merrakii-logo.png" alt="Merrakii" width="50" height="50" decoding="async" />
+              <div class="letterhead-text">
+                <strong>Merrakii+</strong><br />
+                Munjal Universal Consultancy Pvt. Ltd.<br />
+                T-14, 3rd Floor, Rasvilas Salcon, Saket,<br />
+                South Delhi, New Delhi 110017<br />
+                <a href="https://merrakii.co.in">merrakii.co.in</a>
+              </div>
+            </div>
+            <div class="letterhead-doc-row">
+              <p class="letterhead-doc-title">Statement of Work — V2</p>
+              <p class="letterhead-doc-subtitle">Merrakii+ Decision Enabling Student Success System (DESSS) · Phase 1 development scope</p>
+            </div>
+          </div>
+        </header>
+
+        <dl class="meta-strip">
+          <div><dt>Project</dt><dd>MAT_PRJ_2026_002</dd></div>
+          <div><dt>Version</dt><dd>V2</dd></div>
+          <div><dt>Date</dt><dd>5 August 2026</dd></div>
+          <div><dt>Delivery partner</dt><dd>Maple AI Technologies</dd></div>
+        </dl>
+
+        <div class="callout">
+          This Statement of Work V2 (“SOW”) sets out the Phase 1 development scope for Merrakii+: the crux of the application, the agreed pages, and what is out of scope. SOW V1 remains on file as an archived baseline.
+        </div>
+
+        <h2>1. Parties and purpose</h2>
+        <p>
+          This SOW is between <strong>Maple AI Technologies</strong> (“Maple AI”) and
+          <strong>Munjal Universal Consultancy Private Limited</strong>, operating as <strong>Merrakii+</strong> (“Merrakii”).
+        </p>
+        <p>
+          Maple AI will design, build, and ship Phase 1 of Merrakii+ as <strong>one responsive web application</strong> (usable in a browser on mobile, tablet, and desktop). This engagement is product engineering: Maple AI ships the agreed application. It is not staff augmentation, an embedded engineering pod, or standalone IT consultation.
+        </p>
+        <p>
+          Merrakii owns product content, page copy, business requirements for each page, vendor accounts, payment KYC, and AWS usage. Maple AI owns architecture, implementation of the agreed pages and supporting platform, UAT support, and handover.
+        </p>
+
+        <h2>2. Scope of development</h2>
+        <p>This section is the contracted development scope for Phase 1.</p>
+
+        <h3>2.1 Crux of the application</h3>
+        <p>
+          Maple AI will develop Merrakii+ as a <strong>student-goal</strong> web product. A student goal may be a <strong>career</strong>, a <strong>degree</strong>, a <strong>skill</strong>, a <strong>college</strong>, or an <strong>exam</strong>. A student can <strong>search for a goal</strong>, <strong>get a path</strong> to achieve it, <strong>pay to personalize that path</strong> and start moving on it, and then be <strong>guided throughout the journey</strong> to services that help them move forward and achieve the goal. The student can <strong>pay for those services</strong> to avail them and keep moving on the path. Merrakii staff will operate the product from an admin console. The crux of what will be built is:
+        </p>
+        <ul>
+          <li>A public website where a student can search and enter a journey toward a chosen goal (career, degree, skill, college, or exam).</li>
+          <li>A journey map that gives the student a <strong>path to achieve the selected goal</strong>.</li>
+          <li>Deep profiling and journey payment so the student can <strong>pay to personalize that path</strong> and start moving on it.</li>
+          <li>A student dashboard where, <strong>throughout the journey</strong>, the application <strong>guides</strong> the student: overview, current path, journey report, notifications, and the services and resources that help them move forward and achieve the goal.</li>
+          <li>Service and course pages so the student can see a recommended service, enrol or avail it, and <strong>pay for that service</strong> to move forward on the path.</li>
+          <li>Public trust and information pages: About Merrakii, Contact Us, FAQs, Terms and Conditions, Privacy Policy, and Refund Policy.</li>
+          <li>An admin console so Merrakii can manage the goal library (career, degree, skill, college, and exam), students, <strong>service knowledge</strong>, courses, resources, and a financials overview.</li>
+          <li>Payment integration for <strong>path personalization</strong> and for <strong>services</strong> the student avails along the journey.</li>
+          <li>The website architecture, access and security, search, data, workflows, testing, AWS production deployment, and handover needed to run the pages above.</li>
+        </ul>
+        <p>This Phase 1 product is a <strong>browser-based web application only</strong>.</p>
+
+        <h3>2.2 Agreed pages to be developed</h3>
+        <p>The pages below are the agreed Phase 1 pages.</p>
+
+        <div class="page-cols">
+          <div>
+            <h3>Student-facing pages</h3>
+            <ul>
+              <li>Home Page — Search Bar</li>
+              <li>Career Journey Map</li>
+              <li>Deep Profiling</li>
+              <li>Journey Payment Page</li>
+              <li>Student Dashboard — Overview</li>
+              <li>Student Dashboard — My Journey</li>
+              <li>Student Dashboard — Career Journey Report</li>
+              <li>Student Dashboard — Course List Page</li>
+              <li>Student Dashboard — Resources Overview</li>
+              <li>Student Dashboard — Resources Details</li>
+              <li>Student Dashboard — Notifications Page</li>
+              <li>Course Detail Page</li>
+              <li>Course Enrolment Page</li>
+              <li>Course Payment Page</li>
+              <li>Contact Us</li>
+              <li>About Merrakii</li>
+              <li>Terms and Conditions</li>
+              <li>Privacy Policy</li>
+              <li>Refund Policy</li>
+              <li>FAQs</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Admin pages</h3>
+            <ul>
+              <li>Career Library CMS Overview (covers student goals: career, degree, skill, college, and exam)</li>
+              <li>Add Career Page per category per stream</li>
+              <li>User Management — Overview</li>
+              <li>User Management — Add Student</li>
+              <li>Service Knowledge Page Overview</li>
+              <li>Add Service Knowledge</li>
+              <li>Courses Overview Page</li>
+              <li>Add Courses per career per service</li>
+              <li>Resources Overview</li>
+              <li>Add Resources</li>
+              <li>Financials Overview</li>
+            </ul>
+          </div>
+        </div>
+        <p class="muted">Login, session, and role-based access for these pages are included as supporting platform work under Section 2.1. They are not a separate product surface beyond what is required to use the agreed pages.</p>
+
+        <h3>2.3 Functionalities on the agreed pages</h3>
+        <p>The contracted commitment is to <strong>build the agreed pages listed in Section 2.2</strong>.</p>
+        <p>The functionalities placed on those pages must <strong>fulfil the business requirements for each page</strong>. Merrakii will give those business requirements, page by page.</p>
+        <p>Maple AI will implement each agreed page so that it meets the business requirements given for that page, within the Phase 1 product described in Section 2.1. Requirements that add a new page, a new user role, a new dashboard, scheduling, a native app, or AI are outside this SOW and need a written change order.</p>
+
+        <h2>3. Out of scope</h2>
+        <p>The following are <strong>not</strong> part of this development, unless added later by a written change order:</p>
+        <ul>
+          <li>Counsellor meeting scheduling</li>
+          <li>Professional expert meeting scheduling</li>
+          <li>Counsellor dashboard</li>
+          <li>Professional expert dashboard</li>
+          <li>Parent dashboard</li>
+          <li>Vendor dashboard</li>
+          <li>School dashboard</li>
+          <li>Mobile applications (native iOS or Android apps)</li>
+          <li>AI features</li>
+        </ul>
+
+        <h2>4. Client inputs required</h2>
+        <p>Merrakii will provide, in time for the relevant page build:</p>
+        <ul>
+          <li>Business requirements for each agreed page (Section 2.3).</li>
+          <li>Page copy and legal text for About, Contact, FAQs, Terms, Privacy, and Refund.</li>
+          <li>Goal, <strong>service</strong>, course, and resource content or templates needed to populate the agreed pages (a goal may be a career, a degree, a skill, a college, or an exam).</li>
+          <li>Payment gateway account details and KYC completion for payment integration.</li>
+          <li>AWS account access for staging and production.</li>
+        </ul>
+        <p>Where an input is late, Maple AI may ship the page with a documented placeholder and complete the content when the input arrives.</p>
+
+        <h2>5. Acceptance</h2>
+        <p>Phase 1 is accepted when:</p>
+        <ul>
+          <li>Each agreed page in Section 2.2 is demonstrable on staging, and on production at go-live.</li>
+          <li>Functionalities on those pages meet the business requirements that were given for that page in time for the build.</li>
+          <li>No open Severity-1 defects remain for in-scope pages at UAT sign-off. Severity-2 items are listed with a fix plan or workaround.</li>
+          <li>Maple AI has handed over the runbook, environment notes, and admin guidance needed to operate the agreed admin pages.</li>
+        </ul>
+
+        <h2>6. Change control</h2>
+        <p>Work outside Sections 2 and 3 of this SOW, including any item listed in Section 3, requires a written change request and a commercial adjustment.</p>
+        <p>This SOW V2, together with any change orders, governs Phase 1 delivery.</p>
+
+        <h2>7. Document control</h2>
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Document</td><td>Statement of Work V2</td></tr>
+            <tr><td>Project</td><td>MAT_PRJ_2026_002</td></tr>
+            <tr><td>Date</td><td>5 August 2026</td></tr>
+            <tr><td>Status</td><td>Draft for client review</td></tr>
+            <tr><td>Confidentiality</td><td>Confidential — Maple AI Technologies and Merrakii+</td></tr>
+          </tbody>
+        </table>
+
+        <footer class="doc-foot">
+          Maple AI Technologies · Merrakii+ · MAT_PRJ_2026_002 · Statement of Work V2 · 5 August 2026 · Confidential
+        </footer>
+
+      </div>
+    </article>
+  </div>
+
+  <script>
+    document.getElementById('exportPdfBtn').addEventListener('click', function () {
+      document.title = 'Merrakii+ SOW V2 — MAT_PRJ_2026_002';
+      window.print();
+    });
+  </script>
+</body>
+</html>
